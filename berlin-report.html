@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="The Berlin Report — Better Trains GmbH's public-facing research into Berlin's 2024 S-Bahn performance data." />
+  <title>The Berlin Report — Better Trains GmbH</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav" role="navigation" aria-label="Main navigation">
+    <div class="nav__inner">
+      <a href="index.html" class="nav__logo" aria-label="Better Trains GmbH — Home">
+        <div class="nav__monogram" aria-hidden="true">BT</div>
+        <div class="nav__brand">
+          <span class="nav__brand-name">Better Trains</span>
+          <span class="nav__brand-sub">GmbH · Berlin</span>
+        </div>
+      </a>
+      <ul class="nav__links" role="list">
+        <li><a href="index.html"         class="nav__link">Home</a></li>
+        <li><a href="about.html"         class="nav__link">About</a></li>
+        <li><a href="berlin-report.html" class="nav__link">Berlin Report</a></li>
+        <li><a href="approach.html"      class="nav__link">Our Approach</a></li>
+        <li><a href="newsroom.html"      class="nav__link">Newsroom</a></li>
+        <li><a href="contact.html"       class="nav__link">Contact</a></li>
+      </ul>
+      <button class="nav__hamburger" aria-label="Toggle mobile menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+  <nav class="nav__mobile" aria-label="Mobile navigation">
+    <a href="index.html"         class="nav__mobile-link">Home</a>
+    <a href="about.html"         class="nav__mobile-link">About</a>
+    <a href="berlin-report.html" class="nav__mobile-link">Berlin Report</a>
+    <a href="approach.html"      class="nav__mobile-link">Our Approach</a>
+    <a href="newsroom.html"      class="nav__mobile-link">Newsroom</a>
+    <a href="contact.html"       class="nav__mobile-link">Contact</a>
+  </nav>
+
+  <!-- PAGE HERO -->
+  <header class="page-hero" aria-labelledby="page-title">
+    <div class="container">
+      <div class="page-hero__inner">
+        <span class="section-label section-label--dim">The Berlin Report · 2024</span>
+        <h1 class="page-hero__title" id="page-title">
+          Before we run<br>a single train,<br>
+          <em>we did the homework.</em>
+        </h1>
+        <p class="page-hero__subtitle">
+          Better Trains' public-facing research into Berlin's S-Bahn performance across the full 2024 operating year. Five findings. All grounded in data.
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <!-- ══════════════════════════ METHODOLOGY NOTE ══════════════════════════ -->
+  <section style="padding: 40px 0; background-color: var(--off-white); border-bottom: 1px solid var(--light-gray);">
+    <div class="container">
+      <div style="display:flex; align-items:flex-start; gap:20px; max-width:760px;">
+        <div style="width:3px; background:var(--yellow); align-self:stretch; flex-shrink:0; border-radius:2px;"></div>
+        <div>
+          <p style="font-family:var(--font-display); font-size:.75rem; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:var(--text-muted); margin-bottom:6px;">Methodology Note</p>
+          <p style="font-size:.9375rem; color:var(--text-secondary); line-height:1.7;">
+            This report is based on Better Trains GmbH's independent analysis of Berlin S-Bahn public performance data covering January–December 2024. All incident counts, delay propensity scores, and strike durations are derived from publicly available sources. Visualisations and full statistical analysis are in development and will be published alongside the next edition of this report.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════ INSIGHTS ══════════════════════════ -->
+  <section class="insights" aria-labelledby="insights-heading">
+    <div class="container">
+      <span class="section-label">Five findings</span>
+      <h2 style="font-family:var(--font-display); font-size:clamp(1.75rem,3vw,2.5rem); font-weight:800; text-transform:uppercase; line-height:1.0; letter-spacing:-.01em; color:var(--navy); margin-bottom:48px;" id="insights-heading">
+        What the 2024 data shows.
+      </h2>
+
+      <div class="insights__grid">
+
+        <!-- Finding 01 -->
+        <article class="insight-card aos">
+          <div>
+            <div class="insight-card__number">Finding 01</div>
+            <h3 class="insight-card__stat">S5: Berlin's <em>most disrupted</em> line</h3>
+          </div>
+          <div class="insight-card__analysis">
+            <div class="insight-card__label">Analysis</div>
+            <p class="insight-card__text">
+              The S5 — running east to west through the city's core, connecting Spandau to Strausberg Nord — recorded nine separate disruption incidents in 2024, more than any other line in the Berlin S-Bahn network. This is not a statistical anomaly. The S5 carries one of the highest passenger volumes in the network and runs through multiple interchange nodes where disruptions compound quickly. Nine incidents across a full year translates, in practice, to a line that passengers cannot reliably depend on. For commuters whose livelihoods depend on consistent arrival times, that gap between the timetable and reality carries a real economic cost.
+            </p>
+          </div>
+        </article>
+
+        <!-- Finding 02 -->
+        <article class="insight-card aos">
+          <div>
+            <div class="insight-card__number">Finding 02</div>
+            <h3 class="insight-card__stat">Technical faults <em>dominate</em></h3>
+          </div>
+          <div class="insight-card__analysis">
+            <div class="insight-card__label">Analysis</div>
+            <p class="insight-card__text">
+              Across the full network in 2024, thirteen technical fault incidents were recorded — nearly double the number of signal failures. This is the single most significant finding in the dataset, because technical faults represent the most preventable category of disruption. Signal failures involve shared infrastructure and systemic dependencies that no single operator fully controls. Technical faults, by contrast, are a maintenance and investment story: they are the direct output of how well rolling stock and depot operations are managed. An operator with a serious predictive maintenance culture and adequate capital investment in its fleet should be recording a fraction of this figure. The current rate is a structural choice, not an inevitability.
+            </p>
+          </div>
+        </article>
+
+        <!-- Finding 03 -->
+        <article class="insight-card aos">
+          <div>
+            <div class="insight-card__number">Finding 03</div>
+            <h3 class="insight-card__stat">The ring lines carry the <em>highest delay risk</em></h3>
+          </div>
+          <div class="insight-card__analysis">
+            <div class="insight-card__label">Analysis</div>
+            <p class="insight-card__text">
+              The S41 and S42 Ringbahn lines have the highest delay propensity scores in the Berlin S-Bahn network. Delay propensity is a composite measure of incident frequency, average duration, and cascading effect on the broader timetable. The ring lines score high on all three dimensions. Because S41 and S42 run continuously and connect to virtually every radial line in the network, a disruption on the ring propagates outward quickly. The schedule builds in no meaningful recovery buffer. Add the compounding effect of city event pressure — Berlin runs major public events throughout the year — and the Ringbahn's vulnerability becomes structurally predictable. Predictable problems have preventable solutions.
+            </p>
+          </div>
+        </article>
+
+        <!-- Finding 04 -->
+        <article class="insight-card aos">
+          <div>
+            <div class="insight-card__number">Finding 04</div>
+            <h3 class="insight-card__stat">September: a month the network <em>wasn't ready for</em></h3>
+          </div>
+          <div class="insight-card__analysis">
+            <div class="insight-card__label">Analysis</div>
+            <p class="insight-card__text">
+              September 2024 presented a case study in event-load mismanagement. Two major city events — a large public gathering and a sporting fixture — both generated exceptional passenger volumes on the southern and eastern sections of the ring, affecting S41, S42, and S5 within the same short window. The network had no spare capacity to absorb this demand, and no recovery window between the two events. The result was cascading delays that persisted well beyond the events themselves. Berlin's event calendar is not a surprise. The city runs at this level every year. An operator that builds its timetable without accounting for known event pressure is not unlucky — it is underprepared.
+            </p>
+          </div>
+        </article>
+
+        <!-- Finding 05 -->
+        <article class="insight-card aos">
+          <div>
+            <div class="insight-card__number">Finding 05</div>
+            <h3 class="insight-card__stat"><em>9 days</em> lost to strikes</h3>
+          </div>
+          <div class="insight-card__analysis">
+            <div class="insight-card__label">Analysis</div>
+            <p class="insight-card__text">
+              Three separate strike periods in 2024 — March, June, and November — totalled nine working days of service disruption. June's strike action lasted five consecutive days, making it the single longest disruption of the entire year, longer than any technical failure and any signal fault. Industrial relations are a performance variable. An operator that has not invested in fair working conditions, transparent communication with its workforce, and sustainable employment structures will eventually pay for it in operational disruption. The 2024 strike record is not a comment on the rights or wrongs of any particular industrial dispute — it is a data point that any serious operator must treat as a design input, not an external shock.
+            </p>
+          </div>
+        </article>
+
+      </div><!-- /insights__grid -->
+
+      <!-- ══ Coming Soon Panel ══ -->
+      <div class="coming-soon" aria-label="Data visualisations — coming soon">
+        <div class="coming-soon__inner">
+          <div class="coming-soon__icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="20" x2="18" y2="10"></line>
+              <line x1="12" y1="20" x2="12" y2="4"></line>
+              <line x1="6"  y1="20" x2="6"  y2="14"></line>
+            </svg>
+          </div>
+          <h3 class="coming-soon__title">Charts &amp; Data Visualisations</h3>
+          <p class="coming-soon__text">
+            Our full Python-based statistical analysis is in progress. Interactive charts, delay propensity maps, and comparative line performance visualisations will be published in the next edition of this report.
+          </p>
+          <span class="coming-soon__tag">In development — Q2 2025</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══════════════════════════ CTA ══════════════════════════ -->
+  <section style="padding:80px 0; background-color:var(--off-white);">
+    <div class="container">
+      <div style="max-width:640px;">
+        <span class="section-label">What comes next</span>
+        <h2 style="font-family:var(--font-display); font-size:clamp(1.75rem,3vw,2.5rem); font-weight:800; text-transform:uppercase; line-height:1.0; letter-spacing:-.01em; color:var(--navy); margin-bottom:16px;">
+          The findings informed our model.<br>Here's how.
+        </h2>
+        <p style="font-size:1rem; color:var(--text-secondary); line-height:1.7; margin-bottom:32px;">
+          The five findings in this report are not background reading — they are the design inputs for Better Trains' Berlin operation. Read how we translate each one into a specific operational commitment.
+        </p>
+        <a href="approach.html" class="btn btn--primary">
+          Our approach
+          <span class="btn-arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer__inner">
+        <div class="footer__brand">
+          <div class="footer__logo">
+            <div class="footer__monogram" aria-hidden="true">BT</div>
+            <span class="footer__brand-name">Better Trains GmbH</span>
+          </div>
+          <p class="footer__tagline">"Berlin deserves better trains."</p>
+          <p class="footer__desc">A European rail operator entering the Berlin market with a data-led mandate to deliver reliable, affordable, and comfortable rail travel.</p>
+        </div>
+        <div>
+          <p class="footer__col-title">Navigation</p>
+          <nav class="footer__nav" aria-label="Footer navigation">
+            <a href="index.html"         class="footer__nav-link">Home</a>
+            <a href="about.html"         class="footer__nav-link">About Us</a>
+            <a href="berlin-report.html" class="footer__nav-link">The Berlin Report</a>
+            <a href="approach.html"      class="footer__nav-link">Our Approach</a>
+            <a href="newsroom.html"      class="footer__nav-link">Newsroom</a>
+            <a href="contact.html"       class="footer__nav-link">Contact &amp; Careers</a>
+          </nav>
+        </div>
+        <div>
+          <p class="footer__col-title">Contact</p>
+          <div class="footer__contact-info">
+            <p class="footer__contact-item">Berlin, Germany</p>
+            <p class="footer__contact-item"><a href="mailto:hello@bettertrains.de">hello@bettertrains.de</a></p>
+            <p class="footer__contact-item"><a href="contact.html">Press enquiries →</a></p>
+            <p class="footer__contact-item"><a href="contact.html#investor">Investor relations →</a></p>
+          </div>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <p class="footer__legal">Better Trains GmbH — Registered in Germany. Berlin, 2025. All rights reserved.</p>
+        <div class="footer__pillars" aria-label="Brand pillars">
+          <span class="footer__pillar">Reliability</span>
+          <span class="footer__pillar">Affordability</span>
+          <span class="footer__pillar">Comfort</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="nav.js"></script>
+</body>
+</html>

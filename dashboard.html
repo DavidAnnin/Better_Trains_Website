@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Berlin S-Bahn Performance Report 2024 — Better Trains GmbH</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0A1628;
+    --yellow: #F5C800;
+    --white: #ffffff;
+    --gray-50: #f8f8f6;
+    --gray-100: #f0efea;
+    --gray-200: #d3d1c7;
+    --gray-500: #888780;
+    --gray-800: #2c2c2a;
+    --text: #1a1a18;
+    --text-muted: #5f5e5a;
+    --text-faint: #888780;
+    --border: rgba(0,0,0,0.08);
+    --red: #E24B4A;
+    --amber: #EF9F27;
+    --blue: #378ADD;
+    --green: #639922;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--gray-50);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  header {
+    background: var(--navy);
+    padding: 20px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+  }
+
+  .logo-mark {
+    width: 36px;
+    height: 36px;
+    background: var(--yellow);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    color: var(--navy);
+    letter-spacing: -0.5px;
+  }
+
+  .logo-text {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 600;
+    font-size: 18px;
+    color: var(--white);
+    letter-spacing: 0.3px;
+  }
+
+  .logo-text span {
+    color: var(--yellow);
+  }
+
+  .header-tag {
+    font-size: 12px;
+    color: rgba(255,255,255,0.5);
+    border: 0.5px solid rgba(255,255,255,0.2);
+    padding: 4px 12px;
+    border-radius: 20px;
+  }
+
+  main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 24px 60px;
+  }
+
+  .page-header {
+    margin-bottom: 32px;
+  }
+
+  .page-header-accent {
+    display: inline-block;
+    width: 40px;
+    height: 3px;
+    background: var(--yellow);
+    border-radius: 2px;
+    margin-bottom: 12px;
+  }
+
+  .page-header h1 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--navy);
+    letter-spacing: 0.3px;
+    line-height: 1.1;
+    margin-bottom: 8px;
+  }
+
+  .page-header p {
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+
+  .metrics {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+
+  @media (max-width: 700px) {
+    .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .charts-grid { grid-template-columns: 1fr !important; }
+    .chart-card.full { grid-column: 1 !important; }
+    header { padding: 16px 20px; }
+    main { padding: 24px 16px 40px; }
+    .page-header h1 { font-size: 26px; }
+  }
+
+  .metric-card {
+    background: var(--white);
+    border: 0.5px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 20px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .metric-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--yellow);
+  }
+
+  .metric-label {
+    font-size: 11px;
+    color: var(--text-faint);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin-bottom: 8px;
+  }
+
+  .metric-value {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 40px;
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  .metric-sub {
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.4;
+  }
+
+  .charts-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+
+  .chart-card {
+    background: var(--white);
+    border: 0.5px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 22px;
+  }
+
+  .chart-card.full {
+    grid-column: 1 / -1;
+  }
+
+  .chart-title {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+
+  .chart-sub {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 14px;
+    line-height: 1.5;
+  }
+
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+
+  .legend-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+
+  .strike-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 0;
+    border-bottom: 0.5px solid var(--border);
+  }
+
+  .strike-row:last-of-type {
+    border-bottom: none;
+  }
+
+  .strike-label {
+    font-size: 13px;
+    color: var(--text-muted);
+    min-width: 70px;
+  }
+
+  .strike-bar-wrap {
+    flex: 1;
+    background: var(--gray-100);
+    border-radius: 4px;
+    height: 10px;
+  }
+
+  .strike-bar {
+    height: 10px;
+    border-radius: 4px;
+    background: var(--red);
+  }
+
+  .strike-days {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text);
+    min-width: 46px;
+    text-align: right;
+  }
+
+  .strike-note {
+    font-size: 11px;
+    color: var(--text-faint);
+    margin-top: 12px;
+  }
+
+  .insight-strip {
+    background: var(--navy);
+    border-radius: 12px;
+    padding: 28px 32px;
+    margin-bottom: 24px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  @media (max-width: 700px) {
+    .insight-strip { grid-template-columns: 1fr; padding: 20px; }
+  }
+
+  .insight-item {
+    border-left: 2px solid rgba(245,200,0,0.3);
+    padding-left: 16px;
+  }
+
+  .insight-item strong {
+    display: block;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--yellow);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  .insight-item p {
+    font-size: 12px;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.5;
+  }
+
+  footer {
+    background: var(--navy);
+    padding: 20px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  footer p {
+    font-size: 12px;
+    color: rgba(255,255,255,0.4);
+  }
+
+  footer a {
+    font-size: 12px;
+    color: var(--yellow);
+    text-decoration: none;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <div class="logo-mark">BT</div>
+    <div class="logo-text">Better Trains <span>GmbH</span></div>
+  </div>
+  <span class="header-tag">Berlin Report · 2024</span>
+</header>
+
+<main>
+
+  <div class="page-header">
+    <div class="page-header-accent"></div>
+    <h1>Berlin S-Bahn Performance Report 2024</h1>
+    <p>Analysis of BVG S-Bahn operations data &middot; Prepared by the Better Trains GmbH research team &middot; Berlin, January 2025</p>
+  </div>
+
+  <div class="insight-strip">
+    <div class="insight-item">
+      <strong>36</strong>
+      <p>Total incidents recorded across the network in 2024</p>
+    </div>
+    <div class="insight-item">
+      <strong>9</strong>
+      <p>Strike days lost across three separate periods in the year</p>
+    </div>
+    <div class="insight-item">
+      <strong>S5</strong>
+      <p>Most disrupted line in the network — 9 incidents, more than any other</p>
+    </div>
+  </div>
+
+  <div class="metrics">
+    <div class="metric-card">
+      <p class="metric-label">Top fault type</p>
+      <p class="metric-value">13</p>
+      <p class="metric-sub">Technical faults — the most common and most preventable disruption category</p>
+    </div>
+    <div class="metric-card">
+      <p class="metric-label">Power failures</p>
+      <p class="metric-value">9</p>
+      <p class="metric-sub">Second most frequent fault type recorded across the network</p>
+    </div>
+    <div class="metric-card">
+      <p class="metric-label">Peak fault month</p>
+      <p class="metric-value">Jan</p>
+      <p class="metric-sub">Only month to record all four fault types simultaneously</p>
+    </div>
+    <div class="metric-card">
+      <p class="metric-label">Fault-free months</p>
+      <p class="metric-value">1</p>
+      <p class="metric-sub">June recorded zero incidents — an anomaly worth investigating</p>
+    </div>
+  </div>
+
+  <div class="charts-grid">
+
+    <div class="chart-card">
+      <p class="chart-title">Incident types — frequency in 2024</p>
+      <p class="chart-sub">Technical faults dominate by a significant margin — the most preventable category</p>
+      <div class="legend">
+        <span class="legend-item"><span class="legend-dot" style="background:#E24B4A;"></span>Technical (13)</span>
+        <span class="legend-item"><span class="legend-dot" style="background:#EF9F27;"></span>Power (9)</span>
+        <span class="legend-item"><span class="legend-dot" style="background:#378ADD;"></span>Track (8)</span>
+        <span class="legend-item"><span class="legend-dot" style="background:#888780;"></span>Signal (6)</span>
+      </div>
+      <div style="position:relative;width:100%;height:220px;">
+        <canvas id="chartFaultTypes"></canvas>
+      </div>
+    </div>
+
+    <div class="chart-card">
+      <p class="chart-title">Incidents per line — 2024</p>
+      <p class="chart-sub">S5 leads with 9 incidents; ring lines S41 and S42 carry the highest delay propensity</p>
+      <div class="legend">
+        <span class="legend-item"><span class="legend-dot" style="background:#E24B4A;"></span>High risk</span>
+        <span class="legend-item"><span class="legend-dot" style="background:#EF9F27;"></span>Medium risk</span>
+        <span class="legend-item"><span class="legend-dot" style="background:#639922;"></span>Lower risk</span>
+      </div>
+      <div style="position:relative;width:100%;height:220px;">
+        <canvas id="chartLineIncidents"></canvas>
+      </div>
+    </div>
+
+    <div class="chart-card full">
+      <p class="chart-title">Monthly fault distribution — all types · 2024</p>
+      <p class="chart-sub">January recorded the most faults and was the only month with all four fault types present. June recorded zero incidents across the entire network.</p>
+      <div class="legend">
+        <span class="legend-item"><span class="legend-dot" style="background:#E24B4A;"></span>Technical</span>
+        <span class="legend-item"><span class="legend-dot" style="background:#EF9F27;"></span>Power</span>
+        <span class="legend-item"><span class="legend-dot" style="background:#378ADD;"></span>Track</span>
+        <span class="legend-item"><span class="legend-dot" style="background:#888780;"></span>Signal</span>
+      </div>
+      <div style="position:relative;width:100%;height:240px;">
+        <canvas id="chartMonthly"></canvas>
+      </div>
+    </div>
+
+    <div class="chart-card">
+      <p class="chart-title">Strike periods — days lost per period</p>
+      <p class="chart-sub">9 total strike days across 3 periods in 2024. June's 5-day strike was the longest single disruption of the year.</p>
+      <div class="strike-row">
+        <span class="strike-label">March</span>
+        <div class="strike-bar-wrap"><div class="strike-bar" style="width:40%;"></div></div>
+        <span class="strike-days">2 days</span>
+      </div>
+      <div class="strike-row">
+        <span class="strike-label">June</span>
+        <div class="strike-bar-wrap"><div class="strike-bar" style="width:100%;"></div></div>
+        <span class="strike-days">5 days</span>
+      </div>
+      <div class="strike-row">
+        <span class="strike-label">November</span>
+        <div class="strike-bar-wrap"><div class="strike-bar" style="width:40%;"></div></div>
+        <span class="strike-days">2 days</span>
+      </div>
+      <p class="strike-note">Average strike length: 3 days &middot; Longest single period: June (5 days)</p>
+    </div>
+
+    <div class="chart-card">
+      <p class="chart-title">City events — lines affected in 2024</p>
+      <p class="chart-sub">3 major events; September was hit twice within weeks — Berlin Marathon and IFA Berlin — with no recovery window.</p>
+      <div class="legend">
+        <span class="legend-item"><span class="legend-dot" style="background:#E24B4A;"></span>Berlin Marathon (Sep)</span>
+        <span class="legend-item"><span class="legend-dot" style="background:#EF9F27;"></span>IFA Berlin (Sep)</span>
+        <span class="legend-item"><span class="legend-dot" style="background:#378ADD;"></span>Hertha BSC (Oct)</span>
+      </div>
+      <div style="position:relative;width:100%;height:200px;">
+        <canvas id="chartEvents"></canvas>
+      </div>
+    </div>
+
+  </div>
+
+  <div style="background:#fff;border:0.5px solid var(--border);border-radius:12px;padding:24px 28px;border-left:3px solid var(--yellow);">
+    <p style="font-size:13px;font-weight:500;color:var(--navy);margin-bottom:6px;">Full Python analysis in progress</p>
+    <p style="font-size:13px;color:var(--text-muted);line-height:1.6;">Charts and interactive data visualisations from our complete Python and machine learning analysis will be published here as the research progresses. This dashboard reflects our Excel and SQL phase findings. The full model — including delay prediction and route-level performance scoring — is coming soon.</p>
+  </div>
+
+</main>
+
+<footer>
+  <p>Better Trains GmbH &mdash; Registered in Germany. Berlin, 2025.</p>
+  <a href="index.html">Back to website</a>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const gridColor = 'rgba(0,0,0,0.05)';
+const tickColor = '#888780';
+
+new Chart(document.getElementById('chartFaultTypes'), {
+  type: 'bar',
+  data: {
+    labels: ['Technical fault', 'Power failure', 'Track maintenance', 'Signal failure'],
+    datasets: [{
+      data: [13, 9, 8, 6],
+      backgroundColor: ['#E24B4A', '#EF9F27', '#378ADD', '#888780'],
+      borderRadius: 5,
+      borderSkipped: false
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: { display: false },
+      tooltip: { callbacks: { label: ctx => ` ${ctx.parsed.y} incidents` } }
+    },
+    scales: {
+      x: {
+        ticks: { color: tickColor, font: { size: 11, family: 'DM Sans' }, maxRotation: 15 },
+        grid: { display: false }
+      },
+      y: {
+        ticks: { color: tickColor, font: { size: 11, family: 'DM Sans' }, stepSize: 2 },
+        grid: { color: gridColor },
+        beginAtZero: true,
+        max: 16
+      }
+    }
+  }
+});
+
+new Chart(document.getElementById('chartLineIncidents'), {
+  type: 'bar',
+  data: {
+    labels: ['S5', 'S7', 'S1', 'S42', 'S2', 'S41'],
+    datasets: [{
+      data: [9, 6, 6, 6, 5, 4],
+      backgroundColor: ['#E24B4A', '#EF9F27', '#EF9F27', '#EF9F27', '#639922', '#639922'],
+      borderRadius: 5,
+      borderSkipped: false
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: { display: false },
+      tooltip: { callbacks: { label: ctx => ` ${ctx.parsed.y} incidents` } }
+    },
+    scales: {
+      x: {
+        ticks: { color: tickColor, font: { size: 12, family: 'DM Sans' } },
+        grid: { display: false }
+      },
+      y: {
+        ticks: { color: tickColor, font: { size: 11, family: 'DM Sans' }, stepSize: 2 },
+        grid: { color: gridColor },
+        beginAtZero: true,
+        max: 11
+      }
+    }
+  }
+});
+
+new Chart(document.getElementById('chartMonthly'), {
+  type: 'bar',
+  data: {
+    labels: ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
+    datasets: [
+      { label: 'Technical', data: [4,2,1,2,1,0,1,1,0,0,1,0], backgroundColor: '#E24B4A', borderRadius: 3, borderSkipped: false },
+      { label: 'Power',     data: [2,1,0,1,1,0,1,1,1,0,1,0], backgroundColor: '#EF9F27', borderRadius: 3, borderSkipped: false },
+      { label: 'Track',     data: [2,1,0,1,1,0,1,1,0,0,1,0], backgroundColor: '#378ADD', borderRadius: 3, borderSkipped: false },
+      { label: 'Signal',    data: [1,1,0,0,1,0,0,1,1,0,1,0], backgroundColor: '#888780', borderRadius: 3, borderSkipped: false }
+    ]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: {
+      x: {
+        stacked: true,
+        ticks: { color: tickColor, font: { size: 11, family: 'DM Sans' }, autoSkip: false, maxRotation: 0 },
+        grid: { display: false }
+      },
+      y: {
+        stacked: true,
+        ticks: { color: tickColor, font: { size: 11, family: 'DM Sans' }, stepSize: 2 },
+        grid: { color: gridColor },
+        beginAtZero: true
+      }
+    }
+  }
+});
+
+new Chart(document.getElementById('chartEvents'), {
+  type: 'doughnut',
+  data: {
+    labels: ['Berlin Marathon (Sep)', 'IFA Berlin (Sep)', 'Hertha BSC (Oct)'],
+    datasets: [{
+      data: [4, 3, 1],
+      backgroundColor: ['#E24B4A', '#EF9F27', '#378ADD'],
+      borderWidth: 0,
+      hoverOffset: 6
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: { display: false },
+      tooltip: {
+        callbacks: { label: ctx => ` ${ctx.label}: ${ctx.parsed} lines affected` }
+      }
+    },
+    cutout: '62%'
+  }
+});
+</script>
+</body>
+</html>
